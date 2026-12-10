@@ -29,7 +29,8 @@ import {
   pv_surface_close,
   pv_surface_open,
 } from "maligator:ffi/visualize";
-import { checked, input, inputBuffer, text } from "../../src/ui/primitives.ts";
+import { checked } from "../../src/native-error.ts";
+import { input, inputBuffer, text } from "../../src/ui/primitives.ts";
 import { RichText } from "../../src/ui/richtext.ts";
 import { TextSelection, withTextSelection } from "../../src/ui/selection.ts";
 import { initializeTheme, popTheme, pushTheme } from "../../src/ui/theme.ts";

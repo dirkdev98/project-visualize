@@ -21,7 +21,7 @@ import {
 import { dirname, join } from "node:path";
 import { setTimeout } from "node:timers/promises";
 import type { Theme } from "./model.ts";
-import { checked } from "./ui/primitives.ts";
+import { checked } from "./native-error.ts";
 import { executablePath } from "./workflow.ts";
 
 export interface ViewerOptions {

@@ -89,11 +89,9 @@ const minimumSystemVersion = [
     original,
     ...libraries.map((library) => join(release, "lib", basename(library))),
   ].map((file) => {
-    const commands = execFileSync(
-      "otool",
-      ["-arch", process.arch === "arm64" ? "arm64" : "x86_64", "-l", file],
-      { encoding: "utf8" },
-    );
+    const commands = execFileSync("otool", ["-arch", "arm64", "-l", file], {
+      encoding: "utf8",
+    });
     const version =
       commands.match(/cmd LC_BUILD_VERSION[\s\S]*?\bminos ([\d.]+)/)?.[1] ??
       commands.match(

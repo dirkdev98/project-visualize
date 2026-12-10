@@ -15,8 +15,12 @@ import { fileURLToPath } from "node:url";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 if (!["darwin", "linux"].includes(process.platform))
   throw new Error("Build on macOS or Linux.");
+if (process.platform === "darwin" && process.arch !== "arm64")
+  throw new Error(
+    "Use an Apple silicon Mac with an arm64 Node.js installation.",
+  );
 if (!["arm64", "x64"].includes(process.arch))
-  throw new Error("Build on an x64 or ARM64 machine.");
+  throw new Error("Linux builds require an x64 or arm64 machine.");
 const deps = join(root, ".cache/deps");
 mkdirSync(deps, { recursive: true });
 const lock = JSON.parse(
@@ -26,8 +30,6 @@ const architecture = process.arch === "arm64" ? "aarch64" : "x86_64";
 const wgpuChecksums = {
   "darwin-arm64":
     "a5797a37b1adf720bcd5dcffb291edbbd5b7b14be0a3874c28e6393a655a7a3e",
-  "darwin-x64":
-    "8e2f7378548ddd0e2cf21e7d864dda46e953f0af724855a33778b85ead206d41",
   "linux-x64":
     "95a4d90c071005a98d03eab348beaa6b07e16eb00d1dcdb9f8348f75eb97ec5a",
   "linux-arm64":

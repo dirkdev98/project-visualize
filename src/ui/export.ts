@@ -21,11 +21,12 @@ import {
 } from "maligator:ffi/visualize";
 import { writeFileSync } from "node:fs";
 import type { Artifact, Theme } from "../model.ts";
+import { checked } from "../native-error.ts";
 import { DocumentRenderer, documentState } from "./content.ts";
 import { captureLayout, type LayoutCapture } from "./layout.ts";
 import { pdfPages, pdfWidth, rasterPdf } from "./pdf.ts";
 import { searchablePdf } from "./pdf-text.ts";
-import { checked, releasePanels } from "./primitives.ts";
+import { releasePanels } from "./primitives.ts";
 import { fonts, initializeTheme, popTheme, pushTheme } from "./theme.ts";
 
 function canvas(

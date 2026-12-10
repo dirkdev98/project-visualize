@@ -39,7 +39,6 @@ import {
   igTableNextColumn,
   igTableNextRow,
   igTextUnformatted,
-  pv_error,
   pv_input_clear,
   pv_input_text,
 } from "maligator:ffi/visualize";
@@ -63,10 +62,6 @@ import {
 } from "./theme.ts";
 import { itemTooltip } from "./tooltips.ts";
 
-export function checked(result: number): number {
-  if (result < 0) throw new Error(pv_error() ?? "Native rendering failed");
-  return result;
-}
 export function text(
   value: string,
   size = 18,

@@ -1,5 +1,15 @@
 # Decisions
 
+## 2026-12-10 Maligator alpha.37 and macOS build targets
+
+- Pin Maligator to `0.1.0-alpha.37`, replacing the registry pin from November 23.
+- Build macOS packages with an arm64 toolchain. Maligator no longer ships an Intel
+  Mac target, and the published app already targets Apple silicon.
+- Keep connector search coordinates as numbers to avoid a production compiler
+  failure when reading fields of reassigned point literals.
+- Keep native error handling separate from drawing primitives so bindings probes
+  can compile without unused drawing functions and their native symbols.
+
 ## 2026-11-23 Maligator registry pin
 
 - Replace the 2026-11-22 local Maligator packs with exact version

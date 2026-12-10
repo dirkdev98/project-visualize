@@ -37,7 +37,7 @@ import {
   pv_surface_close,
   pv_surface_open,
 } from "maligator:ffi/visualize";
-import { checked } from "../../src/ui/primitives.ts";
+import { checked } from "../../src/native-error.ts";
 import { initializeTheme, popTheme, pushTheme } from "../../src/ui/theme.ts";
 
 function expect(value, message) {

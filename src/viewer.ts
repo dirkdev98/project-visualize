@@ -110,6 +110,7 @@ import { pathToFileURL } from "node:url";
 import { controls, isAll, parameterValue } from "./data.ts";
 import { archiveNeighbor, libraryGroups } from "./library.ts";
 import type { Theme } from "./model.ts";
+import { checked } from "./native-error.ts";
 import type { OutlineHeading } from "./outline.ts";
 import { readSettings, type Settings, saveSettings } from "./settings.ts";
 import { archive, type Entry, LibraryIndex, load } from "./store.ts";
@@ -123,7 +124,6 @@ import { documentHighlighter } from "./ui/highlight.ts";
 import { artifactIcon, drawIcon, type Icon, iconButton } from "./ui/icons.ts";
 import {
   available,
-  checked,
   input,
   inputBuffer,
   inputValue,

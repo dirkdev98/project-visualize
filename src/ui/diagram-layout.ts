@@ -129,14 +129,12 @@ function route(
   let end = horizontal
     ? { x: forward ? b.x : b.x + b.width, y: b.y + b.height / 2 }
     : { x: b.x + b.width / 2, y: forward ? b.y : b.y + b.height };
-  let from = {
-    x: start.x + (horizontal ? sign * 10 : 0),
-    y: start.y + (horizontal ? 0 : sign * 10),
-  };
-  let to = {
-    x: end.x - (horizontal ? sign * 10 : 0),
-    y: end.y - (horizontal ? 0 : sign * 10),
-  };
+  // Keep the search coordinates scalar: alpha.37 rejects fields of reassigned
+  // object literals passed to indexOf. https://github.com/dirkdev98/maligator/issues/242
+  let fromX = start.x + (horizontal ? sign * 10 : 0),
+    fromY = start.y + (horizontal ? 0 : sign * 10),
+    toX = end.x - (horizontal ? sign * 10 : 0),
+    toY = end.y - (horizontal ? 0 : sign * 10);
   // An edge against the flow leaves and enters beside it, on the right in a
   // vertical layout and underneath in a horizontal one, so it loops around
   // instead of sharing a port with the forward connector.
@@ -148,8 +146,10 @@ function route(
       ? { x: b.x + b.width / 2, y: b.y + b.height }
       : { x: b.x + b.width, y: b.y + b.height / 2 };
     const offset = right ? { x: 0, y: 10 } : { x: 10, y: 0 };
-    from = { x: start.x + offset.x, y: start.y + offset.y };
-    to = { x: end.x + offset.x, y: end.y + offset.y };
+    fromX = start.x + offset.x;
+    fromY = start.y + offset.y;
+    toX = end.x + offset.x;
+    toY = end.y + offset.y;
   }
   const expanded = obstacles.map((box) => ({
     x: box.x - 6,
@@ -161,8 +161,8 @@ function route(
     ...new Set([
       6,
       width - 6,
-      from.x,
-      to.x,
+      fromX,
+      toX,
       ...expanded.flatMap((box) => [box.x - 1, box.x + box.width + 1]),
     ]),
   ].sort((a, b) => a - b);
@@ -170,14 +170,14 @@ function route(
     ...new Set([
       6,
       height - 6,
-      from.y,
-      to.y,
+      fromY,
+      toY,
       ...expanded.flatMap((box) => [box.y - 1, box.y + box.height + 1]),
     ]),
   ].sort((a, b) => a - b);
   const key = (x: number, y: number) => y * xs.length + x;
-  const first = key(xs.indexOf(from.x), ys.indexOf(from.y)),
-    last = key(xs.indexOf(to.x), ys.indexOf(to.y));
+  const first = key(xs.indexOf(fromX), ys.indexOf(fromY)),
+    last = key(xs.indexOf(toX), ys.indexOf(toY));
   const point = (id: number) => ({
     x: xs[id % xs.length],
     y: ys[Math.floor(id / xs.length)],
@@ -229,7 +229,7 @@ function route(
       queue.push({
         id,
         cost,
-        score: cost + Math.abs(b.x - to.x) + Math.abs(b.y - to.y),
+        score: cost + Math.abs(b.x - toX) + Math.abs(b.y - toY),
       });
     }
   }
@@ -237,7 +237,7 @@ function route(
     throw new Error(
       "Diagram connector cannot be routed; adjust overlapping explicit node positions",
     );
-  const path = [to];
+  const path = [{ x: toX, y: toY }];
   let cursor = last;
   while (cursor !== first) {
     cursor = previous.get(cursor) ?? first;

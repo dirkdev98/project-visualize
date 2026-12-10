@@ -6,7 +6,8 @@ Desktop packages include an app icon for macOS and Linux. To revise it, edit
 `assets/icon.svg` and run `npm run build:icons` on macOS with `librsvg` installed.
 Normal builds copy the checked-in icon resources.
 
-Use macOS 15 or newer with Apple command-line tools, Node.js and Homebrew:
+Use an Apple silicon Mac with macOS 15 or newer, Apple command-line tools,
+arm64 Node.js and Homebrew:
 
 ```sh
 brew install cmake pkgconf sdl3

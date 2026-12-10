@@ -37,8 +37,8 @@ import {
   SDL_PushEvent,
   SDL_QuitSubSystem,
 } from "maligator:ffi/visualize";
+import { checked } from "../../src/native-error.ts";
 import { Plots } from "../../src/ui/plots.ts";
-import { checked } from "../../src/ui/primitives.ts";
 
 function expect(value, message) {
   if (!value) throw new Error(message);
