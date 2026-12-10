@@ -1,5 +1,10 @@
 # Decisions
 
+## 2026-12-10 generated rendering references
+
+- Regenerate widget exports and visual references from the structured examples.
+  Keep the generated changes in a separate review so appearance changes remain visible.
+
 ## 2026-12-10 Maligator alpha.37 and macOS build targets
 
 - Pin Maligator to `0.1.0-alpha.37`, replacing the registry pin from November 23.
